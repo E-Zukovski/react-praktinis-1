@@ -1,26 +1,11 @@
-import React from 'react';
-
 function Message({ message, isError, isWin }) {
     if (!message) return null;
 
-    let textColor = '#2d3748';
-    if (isError) textColor = '#e53e3e';
-    if (isWin) textColor = '#38a169';
+    let className = 'message';
+    if (isError) className += ' message--error';
+    if (isWin) className += ' message--win';
 
-    return (
-        <div style={{
-            padding: '12px',
-            borderRadius: '6px',
-            backgroundColor: isError ? '#fff5f5' : (isWin ? '#f0fff4' : '#ebf8ff'),
-            border: `1px solid ${isError ? '#feb2b2' : (isWin ? '#9ae6b4' : '#bee3f8')}`,
-            color: textColor,
-            fontWeight: 'bold',
-            textAlign: 'center',
-            marginBottom: '15px'
-        }}>
-            {message}
-        </div>
-    );
+    return <div className={className}>{message}</div>;
 }
 
 export default Message;

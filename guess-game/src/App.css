@@ -1,0 +1,80 @@
+body {
+  margin: 0;
+  background-color: #edf2f7;
+}
+
+.game {
+  max-width: 500px;
+  margin: 40px auto;
+  padding: 24px;
+  background-color: #f7fafc;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  font-family: sans-serif;
+}
+
+.game__title {
+  color: #2d3748;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.game__attempts {
+  text-align: center;
+  color: #4a5568;
+  font-weight: 500;
+}
+
+.game__restart {
+  text-align: center;
+  color: #718096;
+  font-size: 13px;
+}
+
+.guess-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.guess-form__input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e0;
+  font-size: 14px;
+}
+
+.guess-form__button {
+  padding: 10px 20px;
+  background-color: #805ad5;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.guess-form__button:disabled {
+  background-color: #cbd5e0;
+  cursor: not-allowed;
+}
+
+.message {
+  padding: 12px;
+  text-align: center;
+  font-weight: bold;
+  border-radius: 6px;
+  background-color: #edf2f7;
+  color: #2d3748;
+}
+
+.message--error {
+  color: #e53e3e;
+  background-color: #fff5f5;
+}
+
+.message--win {
+  color: #38a169;
+  background-color: #f0fff4;
+}

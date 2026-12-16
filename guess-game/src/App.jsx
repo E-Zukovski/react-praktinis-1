@@ -1,5 +1,5 @@
-import React from 'react';
 import GuessGame from './GuessGame';
+import './App.css';
 
 function App() {
     return <GuessGame />;

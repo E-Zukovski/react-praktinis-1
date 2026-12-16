@@ -1,53 +1,23 @@
-import React from 'react';
-
 function TaskItem({ task, onToggleComplete, onDelete }) {
-    const isCompleted = task.state === 'completed';
+    const itemClass = task.completed ? 'task-item task-item--completed' : 'task-item';
 
     return (
-        <li style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            padding: '10px 14px',
-            marginBottom: '8px',
-            backgroundColor: '#ffffff',
-            borderRadius: '6px',
-            border: '1px solid #e2e8f0',
-            boxShadow: '0 1px 3px rgba(0,0,0,0.05)'
-        }}>
-            <span style={{
-                textDecoration: isCompleted ? 'line-through' : 'none',
-                color: isCompleted ? '#a0aec0' : '#2d3748',
-                fontWeight: '500'
-            }}>
-                {task.text} {isCompleted && <strong style={{ color: '#38a169', marginLeft: '6px' }}>(Atlikta)</strong>}
+        <li className={itemClass}>
+            <span className="task-item__text">
+                {task.text}
+                {task.completed && <strong className="task-item__badge">Atlikta</strong>}
             </span>
             <div>
                 <button
+                    className="task-item__button task-item__button--done"
                     onClick={() => onToggleComplete(task.id)}
-                    disabled={isCompleted}
-                    style={{
-                        padding: '6px 12px',
-                        marginRight: '8px',
-                        backgroundColor: isCompleted ? '#cbd5e0' : '#3182ce',
-                        color: '#ffffff',
-                        border: 'none',
-                        borderRadius: '4px',
-                        cursor: isCompleted ? 'not-allowed' : 'pointer'
-                    }}
+                    disabled={task.completed}
                 >
                     Pažymėti kaip atliktą
                 </button>
                 <button
+                    className="task-item__button task-item__button--delete"
                     onClick={() => onDelete(task.id)}
-                    style={{
-                        padding: '6px 12px',
-                        backgroundColor: '#e53e3e',
-                        color: '#ffffff',
-                        border: 'none',
-                        borderRadius: '4px',
-                        cursor: 'pointer'
-                    }}
                 >
                     Ištrinti
                 </button>

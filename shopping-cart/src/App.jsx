@@ -1,49 +1,41 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import ProductList from './ProductList';
 import Cart from './Cart';
+import './App.css';
 
 function App() {
     const [products] = useState([
-        { id: 1, name: 'Knyga "React JS pagrindai"', price: 15.99 },
-        { id: 2, name: 'Belaidė pelė', price: 24.50 },
-        { id: 3, name: 'Kava 1kg', price: 12.00 }
+        { id: 1, name: 'Knyga „React JS pagrindai“', price: 15.99 },
+        { id: 2, name: 'Belaidė pelė', price: 24.5 },
+        { id: 3, name: 'Kava 1kg', price: 12.0 }
     ]);
 
+    // The cart starts empty; each item has id, name, price, quantity
     const [cart, setCart] = useState([]);
 
+    // Adds a product, or increases quantity if it is already in the cart
     const handleAddToCart = (product) => {
-        setCart(prevCart => {
-            const existingIndex = prevCart.findIndex(item => item.id === product.id);
-            if (existingIndex > -1) {
-                const updatedCart = [...prevCart];
-                updatedCart[existingIndex] = {
-                    ...updatedCart[existingIndex],
-                    quantity: updatedCart[existingIndex].quantity + 1
-                };
-                return updatedCart;
-            } else {
-                return [...prevCart, { ...product, quantity: 1 }];
+        setCart((prevCart) => {
+            const existing = prevCart.find((item) => item.id === product.id);
+            if (existing) {
+                return prevCart.map((item) =>
+                    item.id === product.id
+                        ? { ...item, quantity: item.quantity + 1 }
+                        : item
+                );
             }
+            return [...prevCart, { ...product, quantity: 1 }];
         });
     };
 
+    // Removes the whole row of the selected product
     const handleRemoveFromCart = (productId) => {
-        setCart(prevCart => prevCart.filter(item => item.id !== productId));
+        setCart((prevCart) => prevCart.filter((item) => item.id !== productId));
     };
 
     return (
-        <div style={{
-            maxWidth: '600px',
-            margin: '40px auto',
-            padding: '24px',
-            backgroundColor: '#f7fafc',
-            borderRadius: '10px',
-            boxShadow: '0 4px 12px rgba(0, 0, 0, 0.08)',
-            fontFamily: 'sans-serif'
-        }}>
-            <h2 style={{ color: '#2d3748', textAlign: 'center', marginBottom: '20px' }}>
-                B dalis: Krepšelio sistema
-            </h2>
+        <div className="shop">
+            <h2 className="shop__title">B dalis: Krepšelio sistema</h2>
             <ProductList products={products} onAdd={handleAddToCart} />
             <Cart cart={cart} onRemove={handleRemoveFromCart} />
         </div>

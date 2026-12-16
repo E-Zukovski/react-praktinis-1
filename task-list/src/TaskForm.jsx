@@ -1,9 +1,10 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 
 function TaskForm({ onAdd }) {
     const [text, setText] = useState('');
     const [error, setError] = useState('');
 
+    // Runs on button click or Enter (both submit the form)
     const handleSubmit = (e) => {
         e.preventDefault();
         const trimmed = text.trim();
@@ -17,41 +18,20 @@ function TaskForm({ onAdd }) {
     };
 
     return (
-        <div style={{ marginBottom: '20px' }}>
-            <form onSubmit={handleSubmit} style={{ display: 'flex', gap: '10px' }}>
+        <div className="task-form">
+            <form className="task-form__row" onSubmit={handleSubmit}>
                 <input
+                    className="task-form__input"
                     type="text"
                     value={text}
                     onChange={(e) => setText(e.target.value)}
                     placeholder="Įveskite naują užduotį..."
-                    style={{
-                        flex: '1',
-                        padding: '10px',
-                        borderRadius: '6px',
-                        border: '1px solid #cbd5e0',
-                        fontSize: '14px'
-                    }}
                 />
-                <button
-                    type="submit"
-                    style={{
-                        padding: '10px 18px',
-                        backgroundColor: '#38a169',
-                        color: '#ffffff',
-                        border: 'none',
-                        borderRadius: '6px',
-                        fontWeight: 'bold',
-                        cursor: 'pointer'
-                    }}
-                >
+                <button className="task-form__button" type="submit">
                     Pridėti užduotį
                 </button>
             </form>
-            {error && (
-                <p style={{ color: '#e53e3e', marginTop: '8px', fontSize: '14px', fontWeight: 'bold' }}>
-                    {error}
-                </p>
-            )}
+            {error && <p className="task-form__error">{error}</p>}
         </div>
     );
 }
