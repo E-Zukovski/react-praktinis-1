@@ -1,113 +1,54 @@
 body {
+  font-family: Arial, sans-serif;
+  background: #f2f2f2;
   margin: 0;
-  background-color: #edf2f7;
 }
 
 .shop {
   max-width: 600px;
-  margin: 40px auto;
-  padding: 24px;
-  background-color: #f7fafc;
-  border-radius: 10px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-  font-family: sans-serif;
+  margin: 30px auto;
+  padding: 20px;
+  background: white;
+  border: 1px solid #ccc;
 }
 
-.shop__title {
-  color: #2d3748;
-  text-align: center;
+.products {
   margin-bottom: 20px;
 }
 
-.section-title {
-  color: #2d3748;
-  border-bottom: 2px solid #e2e8f0;
-  padding-bottom: 8px;
-}
-
-.product-list {
-  margin-bottom: 30px;
-}
-
-.product-item {
+.product,
+.cart-item {
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  padding: 10px 14px;
-  margin-bottom: 8px;
-  background-color: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 6px;
+  align-items: center;
+  padding: 8px;
+  margin-bottom: 6px;
+  border: 1px solid #ddd;
 }
 
-.product-item__name {
-  display: block;
-  color: #2d3748;
+.cart ul {
+  list-style: none;
+  padding: 0;
 }
 
-.product-item__price {
-  color: #718096;
-  font-size: 14px;
-}
-
-.button {
-  padding: 6px 12px;
-  color: #ffffff;
+.add-btn {
+  background: #4caf50;
+  color: white;
   border: none;
-  border-radius: 4px;
+  padding: 5px 10px;
   cursor: pointer;
 }
 
-.button--add {
-  background-color: #38a169;
+.remove-btn {
+  background: #e05555;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  cursor: pointer;
 }
 
-.button--remove {
-  background-color: #e53e3e;
-}
-
-.cart {
-  padding: 16px;
-  background-color: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
-}
-
-.cart .section-title {
-  margin-top: 0;
-}
-
-.cart__empty {
-  color: #718096;
-  font-style: italic;
-}
-
-.cart__items {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 16px 0;
-}
-
-.cart__row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 8px 0;
-  border-bottom: 1px solid #edf2f7;
-}
-
-.cart__name {
+.total {
   font-weight: bold;
-  color: #2d3748;
-}
-
-.cart__details {
-  color: #718096;
-}
-
-.cart__total {
-  font-weight: bold;
-  color: #2d3748;
   text-align: right;
-  font-size: 18px;
+  font-size: 16px;
 }

@@ -1,40 +1,30 @@
-// Formats a number with two decimals and a comma, e.g. 15,99
-function formatPrice(value) {
-    return value.toFixed(2).replace('.', ',');
-}
-
 function Cart({ cart, onRemove }) {
-    // Total is always calculated from the cart data
     const totalPrice = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
     return (
         <div className="cart">
-            <h3 className="section-title">Krepšelis</h3>
+            <h3>Krepšelis</h3>
             {cart.length === 0 ? (
-                <p className="cart__empty">Krepšelis tuščias.</p>
+                <p>Krepšelis tuščias.</p>
             ) : (
-                <ul className="cart__items">
+                <ul>
                     {cart.map((item) => (
-                        <li key={item.id} className="cart__row">
+                        <li key={item.id} className="cart-item">
                             <div>
-                                <span className="cart__name">{item.name}</span>
+                                <b>{item.name}</b>
                                 <br />
-                                <small className="cart__details">
-                                    Kaina: {formatPrice(item.price)} Eur · Kiekis: {item.quantity} · Suma:{' '}
-                                    {formatPrice(item.price * item.quantity)} Eur
+                                <small>
+                                    Kaina: {item.price.toFixed(2)} Eur | Kiekis: {item.quantity} | Suma: {(item.price * item.quantity).toFixed(2)} Eur
                                 </small>
                             </div>
-                            <button
-                                className="button button--remove"
-                                onClick={() => onRemove(item.id)}
-                            >
+                            <button className="remove-btn" onClick={() => onRemove(item.id)}>
                                 Pašalinti iš krepšelio
                             </button>
                         </li>
                     ))}
                 </ul>
             )}
-            <div className="cart__total">Bendra suma: {formatPrice(totalPrice)} Eur</div>
+            <p className="total">Bendra suma: {totalPrice.toFixed(2)} Eur</p>
         </div>
     );
 }

@@ -1,22 +1,18 @@
 function TaskItem({ task, onToggleComplete, onDelete }) {
-    const itemClass = task.completed ? 'task-item task-item--completed' : 'task-item';
-
     return (
-        <li className={itemClass}>
-            <span className="task-item__text">
-                {task.text}
-                {task.completed && <strong className="task-item__badge">Atlikta</strong>}
+        <li className={task.completed ? 'task done' : 'task'}>
+            <span>
+                {task.text} {task.completed && <b>(Atlikta)</b>}
             </span>
             <div>
                 <button
-                    className="task-item__button task-item__button--done"
                     onClick={() => onToggleComplete(task.id)}
                     disabled={task.completed}
                 >
                     Pažymėti kaip atliktą
                 </button>
                 <button
-                    className="task-item__button task-item__button--delete"
+                    className="del-btn"
                     onClick={() => onDelete(task.id)}
                 >
                     Ištrinti

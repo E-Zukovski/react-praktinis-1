@@ -4,34 +4,29 @@ function TaskForm({ onAdd }) {
     const [text, setText] = useState('');
     const [error, setError] = useState('');
 
-    // Runs on button click or Enter (both submit the form)
     const handleSubmit = (e) => {
         e.preventDefault();
-        const trimmed = text.trim();
-        if (!trimmed) {
+        if (!text.trim()) {
             setError('Užduoties tekstas negali būti tuščias!');
             return;
         }
         setError('');
-        onAdd(trimmed);
+        onAdd(text.trim());
         setText('');
     };
 
     return (
-        <div className="task-form">
-            <form className="task-form__row" onSubmit={handleSubmit}>
+        <div className="form-box">
+            <form onSubmit={handleSubmit}>
                 <input
-                    className="task-form__input"
                     type="text"
                     value={text}
                     onChange={(e) => setText(e.target.value)}
                     placeholder="Įveskite naują užduotį..."
                 />
-                <button className="task-form__button" type="submit">
-                    Pridėti užduotį
-                </button>
+                <button type="submit">Pridėti užduotį</button>
             </form>
-            {error && <p className="task-form__error">{error}</p>}
+            {error && <p className="error">{error}</p>}
         </div>
     );
 }
